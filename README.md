@@ -2,9 +2,14 @@
 
 A modern web application to visualize GitHub Actions pipelines in real-time with interactive flow diagrams.
 
+### 🚀 [Live Demo](https://pipeline-visualizer-mauve.vercel.app)
+
 ![Pipeline Visualizer](https://img.shields.io/badge/GitHub-Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Deployed on Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Deployed on Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=for-the-badge&logo=render&logoColor=white)
 
 ## Features
 
@@ -14,6 +19,14 @@ A modern web application to visualize GitHub Actions pipelines in real-time with
 - 🔍 **Job Details** - Detailed view of job steps and durations
 - 📁 **Repository Browser** - Easy navigation through your repositories
 - 🌙 **Dark Theme** - Modern dark UI design
+
+## Screenshots
+
+| Login | Dashboard |
+|-------|-----------|
+| ![Login](https://via.placeholder.com/400x250/1a1a2e/ffffff?text=Login+Page) | ![Dashboard](https://via.placeholder.com/400x250/1a1a2e/ffffff?text=Pipeline+Dashboard) |
+
+> 💡 *Replace placeholder images with actual screenshots of your deployed app!*
 
 ## Tech Stack
 
@@ -29,6 +42,34 @@ A modern web application to visualize GitHub Actions pipelines in real-time with
 - FastAPI (Python web framework)
 - httpx (async HTTP client)
 - Pydantic (data validation)
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         User Browser                            │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    Vercel (Frontend)                            │
+│              React + Vite + Tailwind CSS                        │
+│         pipeline-visualizer-mauve.vercel.app                    │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ API Calls
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    Render (Backend)                             │
+│                   FastAPI + Python                              │
+│            pipeline-visualizer-api.onrender.com                 │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ OAuth + REST API
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      GitHub API                                 │
+│              Repos, Workflows, Actions, Jobs                    │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 ## Getting Started
 
